@@ -22,8 +22,9 @@ if [ -d "$HOME/bin" ] ; then
 fi
 
 # set PATH so it includes user's private bin if it exists
-if [ -d "$HOME/.local/bin" ] ; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) [ ! -d "$HOME/.local/bin" ] || export PATH="$HOME/.local/bin:$PATH" ;;
+esac
 
 . "$HOME/.local/bin/env"

@@ -4,6 +4,11 @@ case $- in
     *) return ;;
 esac
 
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) [ ! -d "$HOME/.local/bin" ] || export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 # Source - https://stackoverflow.com/a/19533853
 # Posted by fotinakis, modified by community. See post 'Timeline' for change history
 # Retrieved 2026-04-22, License - CC BY-SA 4.0
